@@ -1,0 +1,42 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PluginsPushTool", "PluginsPushTool\PluginsPushTool.csproj", "{861A2B99-7DBA-4110-B9D2-D7ADC11E6445}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FakeRobocopy", "FakeRobocopy\FakeRobocopy.csproj", "{4DD90A75-DDEB-4883-92DD-4974145F823A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssetsPushTool", "AssetsPushTool\AssetsPushTool.csproj", "{1B406066-C6C3-438F-B660-C1280F667D58}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "AssetsPushToolSetup", "AssetsPushToolSetup\AssetsPushToolSetup.vdproj", "{EC30615E-A9D5-4FC3-B3DD-4008AF56B077}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "PluginsPushToolSetup", "PluginsPushToolSetup\PluginsPushToolSetup.vdproj", "{2796AA75-1A23-48A1-A7B4-9CDB761C7109}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{861A2B99-7DBA-4110-B9D2-D7ADC11E6445}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{861A2B99-7DBA-4110-B9D2-D7ADC11E6445}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{861A2B99-7DBA-4110-B9D2-D7ADC11E6445}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{861A2B99-7DBA-4110-B9D2-D7ADC11E6445}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4DD90A75-DDEB-4883-92DD-4974145F823A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4DD90A75-DDEB-4883-92DD-4974145F823A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4DD90A75-DDEB-4883-92DD-4974145F823A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4DD90A75-DDEB-4883-92DD-4974145F823A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1B406066-C6C3-438F-B660-C1280F667D58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B406066-C6C3-438F-B660-C1280F667D58}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B406066-C6C3-438F-B660-C1280F667D58}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B406066-C6C3-438F-B660-C1280F667D58}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC30615E-A9D5-4FC3-B3DD-4008AF56B077}.Debug|Any CPU.ActiveCfg = Debug
+		{EC30615E-A9D5-4FC3-B3DD-4008AF56B077}.Release|Any CPU.ActiveCfg = Release
+		{2796AA75-1A23-48A1-A7B4-9CDB761C7109}.Debug|Any CPU.ActiveCfg = Debug
+		{2796AA75-1A23-48A1-A7B4-9CDB761C7109}.Release|Any CPU.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

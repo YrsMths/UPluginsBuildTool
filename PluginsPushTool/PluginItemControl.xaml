@@ -1,0 +1,79 @@
+﻿<UserControl x:Class="PluginsPushTool.PluginItemControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PluginsPushTool" 
+             d:DataContext="{d:DesignInstance Type=local:PluginItem_vm}"
+             mc:Ignorable="d" Foreground="#ffffff">
+    <Grid Margin="10, 5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="4*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="4*"/>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Grid.RowSpan="1" Grid.Column="0" Text="uplugin:" Foreground="{Binding UpluginCheckColor}" Margin="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <TextBox Name="PathTextBox" Grid.Row="0" Grid.RowSpan="1" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0" Padding="2" IsReadOnly="True" FontSize="10" Style="{StaticResource MyTextBox}" Text="{Binding PluginPath}"/>
+        <Button x:Name="ChooseUPluginButton" Grid.Row="0" Grid.RowSpan="1" Grid.Column="2" Width="35" Margin="0" Content="浏览..." FontSize="10" Style="{StaticResource MyButton}" Click="ChooseUPluginButton_Click"/>
+        <TextBlock Grid.Row="0" Grid.RowSpan="1" Grid.Column="3" Text="插件版本:" Foreground="{Binding PluginVersionCheckColor}" Margin="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <StackPanel Grid.Row="0" Grid.RowSpan="1" Grid.Column="4" Orientation="Horizontal">
+            <TextBox x:Name="MajorVersion" Width="22" Margin="2,0" Padding="1,0" Style="{StaticResource MyTextBox}" PreviewKeyDown="MajorVersion_PreviewKeyDown" PreviewTextInput="MajorVersion_PreviewTextInput" Text="{Binding MajorVersion, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" GotFocus="MajorVersion_GotFocus" PreviewMouseDown="MajorVersion_PreviewMouseDown"/>
+            <TextBlock Text="." VerticalAlignment="Center"/>
+            <TextBox x:Name="MinorVersion" Width="22" Margin="2,0" Padding="1,0" Style="{StaticResource MyTextBox}" PreviewKeyDown="MajorVersion_PreviewKeyDown" PreviewTextInput="MajorVersion_PreviewTextInput" Text="{Binding MinorVersion, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" GotFocus="MajorVersion_GotFocus" PreviewMouseDown="MajorVersion_PreviewMouseDown"/>
+            <TextBlock Text="." VerticalAlignment="Center"/>
+            <TextBox x:Name="PatchVersion" Width="22" Margin="2,0" Padding="1,0" Style="{StaticResource MyTextBox}" PreviewKeyDown="MajorVersion_PreviewKeyDown" PreviewTextInput="MajorVersion_PreviewTextInput" Text="{Binding PatchVersion, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" GotFocus="MajorVersion_GotFocus" PreviewMouseDown="MajorVersion_PreviewMouseDown"/>
+            <TextBlock Text="." VerticalAlignment="Center"/>
+            <TextBox x:Name="BuildVersion" Width="22" Margin="2,0" Padding="1,0" Style="{StaticResource MyTextBox}" PreviewKeyDown="MajorVersion_PreviewKeyDown" PreviewTextInput="MajorVersion_PreviewTextInput" Text="{Binding BuildVersion, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" GotFocus="MajorVersion_GotFocus" PreviewMouseDown="MajorVersion_PreviewMouseDown"/>
+        </StackPanel>
+        <TextBlock Grid.Row="0" Grid.RowSpan="1" Grid.Column="5" Width="58" Margin="0" Text="{Binding PushStateStr}" HorizontalAlignment="Center" FontSize="10" VerticalAlignment="Center"/>
+        <Button Grid.Row="0" Grid.RowSpan="1" Grid.Column="6" x:Name="RemoveButton" Content="-" Width="20" Margin="0" Style="{StaticResource MyButton}" Click="RemoveButton_Click"/>
+        <Button Grid.Row="0" Grid.RowSpan="1" Grid.Column="7" x:Name="AddButton" Content="+" Width="20" Margin="0" Style="{StaticResource MyButton}" Click="AddButton_Click"/>
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="10" Orientation="Horizontal" Margin="0, 2">
+            <TextBlock Margin="2, 0, 20, 0" Text="{Binding PluginName}" FontSize="10" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            <TextBlock Margin="2, 0, 20, 0" Text="{Binding EncryptTip}" FontSize="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding DacImporterEixst}" Value="True">
+                                <Setter Property="Foreground" Value="Green"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding DacImporterEixst}" Value="False">
+                                <Setter Property="Foreground" Value="Orange"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <TextBlock x:Name="GitTipTextBlock" Margin="2, 0, 20, 0" Text="{Binding GitTip}" FontSize="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding mainWindow_vm.WithGit}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding mainWindow_vm.WithGit}" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding GitEixst}" Value="True">
+                                <Setter Property="Foreground" Value="Green"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding GitEixst}" Value="False">
+                                <Setter Property="Foreground" Value="Orange"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+        
+    </Grid>
+</UserControl>
