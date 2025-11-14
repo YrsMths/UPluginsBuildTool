@@ -128,9 +128,9 @@ namespace PluginsPushTool
             {
                 if (DacImporterEixst)
                 {
-                    return "*检测到DacImporter，将加密引擎插件dll";
+                    return "*检测到加密标志文件，将加密引擎插件dll";
                 }
-                return "*未检测到DacImporter，将跳过加密";
+                return "*未检测到加密标志文件，将跳过加密";
             }
         }
 
@@ -343,6 +343,17 @@ namespace PluginsPushTool
             {
                 _WithGit = value;
                 OnPropertyChanged(nameof(WithGit));
+            }
+        }
+
+        bool _SkipBuild = false;
+        public bool SkipBuild
+        {
+            get => _SkipBuild;
+            set
+            {
+                _SkipBuild = value;
+                OnPropertyChanged(nameof(SkipBuild));
             }
         }
 

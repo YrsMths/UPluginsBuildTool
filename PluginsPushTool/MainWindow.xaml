@@ -104,10 +104,14 @@
             <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="6" Margin="10, 5, 10, 5" HorizontalAlignment="Stretch" TextWrapping="Wrap" FontSize="10" Foreground="#999999" LineHeight="15">
                     1. 请<Run Foreground="Orange" FontWeight="Bold">关闭Live Coding</Run><LineBreak/>
                     2. 检查插件代码为最新，互相引用的插件存在，<Run Foreground="Orange" FontWeight="Bold">可正常编译</Run><LineBreak/>
-                    3. 已为需<Run Foreground="Orange" FontWeight="Bold">加密</Run>的插件所有模块添加<Run Foreground="Orange" FontWeight="Bold">DoValidate验证</Run><LineBreak/>    
-                    4. 需<Run Foreground="Orange" FontWeight="Bold">加密</Run>的插件中必须包含<Run Foreground="Orange" FontWeight="Bold">DacImporter.exe</Run>，软件将自动进行加密<LineBreak/>
-                    5. 若为外包插件，请务必选择<Run Foreground="Orange" FontWeight="Bold">加密时限</Run><LineBreak/>
-                    6. 若
+                    3. 已为需<Run Foreground="Orange" FontWeight="Bold">加密</Run>的插件所有模块添加<Run Foreground="Orange" FontWeight="Bold">加密验证宏</Run><LineBreak/>    
+                    4. 需<Run Foreground="Orange" FontWeight="Bold">加密</Run>的插件中必须包含<Run Foreground="Orange" FontWeight="Bold">加密标志文件</Run>，软件将自动进行加密<LineBreak/>
+                    5. 若插件提供给外部使用，可选择<Run Foreground="Orange" FontWeight="Bold">加密时限</Run>以限制使用时间<LineBreak/>
+                    6. 若已编译插件，可选择
+                <InlineUIContainer BaselineAlignment="Center">
+                    <CheckBox x:Name="SkipBuildCheckBox" Content="跳过编译" IsChecked="{Binding SkipBuild, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  VerticalAlignment="Bottom" VerticalContentAlignment="Bottom" FontWeight="Bold" Style="{StaticResource MyCheckBox}"/>
+                </InlineUIContainer><LineBreak/>
+                    7. 若
                 <InlineUIContainer BaselineAlignment="Center">
                     <CheckBox x:Name="GitCheckBox" Content="启用git本地提交" IsChecked="{Binding WithGit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  VerticalAlignment="Bottom" VerticalContentAlignment="Bottom" FontWeight="Bold">
                         <CheckBox.Style>
@@ -145,7 +149,6 @@
                 ①禁止在Release分支进行推送(请手动合并到Release分支)；<LineBreak/>  
                 ②分支最新且干净
             </TextBlock>
-
             <TextBlock Grid.Row="4" Grid.Column="0" Text="选择项目:" Foreground="{Binding UprojectCheckColor}" Margin="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             <TextBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Name="PathTextBox" Margin="2" Padding="2" IsReadOnly="True" Style="{StaticResource MyTextBox}" Text="{Binding UprojectPath}"/>
             <Button Grid.Row="4" Grid.Column="4" x:Name="ChooseUProjectButton" Margin="2" Content="浏览..." FontSize="10" Style="{StaticResource MyButton}" Click="ChooseUProjectButton_Click"/>

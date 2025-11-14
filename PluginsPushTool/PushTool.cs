@@ -264,6 +264,11 @@ namespace PluginsPushTool
 
         public static bool BuildProject(MainWindow_vm mainWindow_vm)
         {
+            if (mainWindow_vm.SkipBuild)
+            {
+                mainWindow_vm._PluginItems.ForEach(x => { x.PushState = EPushState.项目编译中; FlowRes(x, true); });
+                return true;
+            }
             bool res = false;
             mainWindow_vm._PluginItems.ForEach(x =>
             {
